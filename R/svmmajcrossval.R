@@ -483,10 +483,8 @@ plot.svmmajcrossval <- function(x, type = "grid", ...) {
 
     levels(df$y) <- x$classes
 
-    df_grp <- do.call(
-      group_by_,
-      c(list(df, "lambda", "y", "sample"), as.list(params))
-    ) %>%
+    df_grp <- df %>%
+      group_by(pick(all_of(c("lambda", "y", "sample", params)))) %>%
       summarize(
         q_low  = quantile(qhat, .20),
         q_high = quantile(qhat, .80),
